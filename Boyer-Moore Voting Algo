@@ -1,0 +1,83 @@
+//there may be more than one majority element and given cond n/3
+//Boyer-Moore Voting Algorithm for majority II element
+import java.util.*;
+
+class Solution {
+    public List<Integer> majorityElement(int[] nums) {
+
+        int candidate1 = 0, candidate2 = 0;
+        int count1 = 0, count2 = 0;
+
+        for (int num : nums) {
+
+            if (num == candidate1) {
+                count1++;
+            }
+            else if (num == candidate2) {
+                count2++;
+            }
+            else if (count1 == 0) {
+                candidate1 = num;
+                count1 = 1;
+            }
+            else if (count2 == 0) {
+                candidate2 = num;
+                count2 = 1;
+            }
+            else {
+                count1--;
+                count2--;
+            }
+        }
+
+        count1 = 0;
+        count2 = 0;
+
+        for (int num : nums) {
+            if (num == candidate1) {
+                count1++;
+            }
+            else if (num == candidate2) {
+                count2++;
+            }
+        }
+
+        List<Integer> ans = new ArrayList<>();
+
+        if (count1 > nums.length / 3) {
+            ans.add(candidate1);
+        }
+
+        if (count2 > nums.length / 3) {
+            ans.add(candidate2);
+        }
+
+        return ans;
+    }
+} 
+
+//2nd Solution but not Optimmal
+/*class Solution {
+    public List<Integer> majorityElement(int[] nums) {
+        int cnt;
+        int n=nums.length;
+        List<Integer> ans=new ArrayList<>();//created a list because this method returning the list 
+        for(int i=0;i<n;i++)
+        {
+            cnt=0;
+            for(int j=0;j<n;j++)
+            {
+                if(nums[i]==nums[j])
+                {
+                    cnt++;
+                }
+            }
+            if(cnt>n/3 && !ans.contains(nums[i]))//not to add repeated element
+            {
+                ans.add(nums[i]);
+            }
+        }
+        return ans;
+        
+    }
+} 94 test cases passed*/
